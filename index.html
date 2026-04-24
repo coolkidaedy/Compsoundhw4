@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+        button { margin: 0.3em; padding: 0.6em 1em; }
+        #graph {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #ccc;
+            margin-top: 1em;
+        }
+    </style>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <h1>Part 1: Markov Chain Composer</h1>
+    <p>
+        Learns a Markov chain from Twinkle Twinkle and then samples a new sequence and plays it back
+    </p>
+
+    <label for="order">Order (n):</label>
+    <input type="range" id="order" min="1" max="4" value="1" step="1">
+    <span id="orderVal">1</span>
+    <br>
+
+    <label for="length">Notes to generate:</label>
+    <input type="range" id="length" min="8" max="80" value="32" step="1">
+    <span id="lengthVal">32</span>
+    <br>
+
+    <button id="play">Generate & Play</button>
+    <button id="stop">Stop</button>
+
+    <pre id="log">Ready.</pre>
+
+    <h1>Part 2</h1>
+    <div id="graph"></div>
+
+    <h1>Part 3</h1>
+    <p>For this lab, I chose to implement a Markov chain to generate music. I had previously learned about Markov chains in my
+        Probability theory class and enjoyed how they could be used to attach structure to problablistic systems. I thought it was super interesting
+        how they could be applied to music generation. What I implemented was a very simple Markov chain that decided what note came next by looking at the most recent n notes and 
+        sample from the distribution of notes that followed that same n-gram in the training data. I implemented a function to slide a window over the training data and count transitions and a function to sample from those counts and a function that chains those two together into a random walk.
+        I trained it on the Twinkle Twinkle note sequence from the example we were given. I used a Web Audio oscillator with scheduled gain envelopes which followed from the example code. For Part 2, I implemented a graph visualization of the Markov chain.
+        The insight I gained from programming this was that it was possible to apply probability models to create music. Beyond class, I also learned how to translate the idea of a Markov chain into a graph and how to use the graph to visualize the chain and how to use the graph to animate the random walk.
+    </p>
+
+    <script src="test.js"></script>
+</body>
+</html>
